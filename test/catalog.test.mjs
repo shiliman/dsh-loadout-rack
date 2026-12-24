@@ -95,10 +95,43 @@ test('catalog reads the local profile read-only and excludes host built-ins', as
     assert.equal(cat.items.some(item => item.id === '@deepseek-ai/dsh-base'), false)
     assert.equal(cat.items.find(item => item.id === 'dsh-works-tote').slot, 'arms')
     assert.equal(cat.items.find(item => item.id === 'dsh-works-tote').starter, true)
+    assert.equal(cat.items.find(item => item.id === 'dsh-works-tote').recommendationExact, true, 'curated slots are explicit recommendations')
     assert.equal(cat.items.find(item => item.id === 'dsh-whale-widget').trinket, true)
     assert.equal(cat.items.find(item => item.id === 'mystery-plugin').title, 'mystery plugin')
+    assert.equal(cat.items.find(item => item.id === 'mystery-plugin').recommendationExact, false, 'a guessed slot is only advisory')
+    assert.equal(cat.items.find(item => item.id === 'mystery-plugin').recommendedSlot, 'back')
     assert.equal(cat.conflicts.length, 3)
     assert.equal(SLOTS.find(slot => slot.id === 'waist').role, '饰品挂件')
+  } finally {
+    await fs.rm(root, { recursive: true, force: true })
+  }
+})
+
+test('guessed recommendations stay advisory and curated waist trinkets are not pushed to the back', async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'loadout-rack-test-'))
+  try {
+    const names = ['dsh-fish-nursery', 'acme-helper']
+    await fs.writeFile(path.join(root, 'package.json'), JSON.stringify({
+      dependencies: { 'dsh-fish-nursery': '1.0.0', 'acme-helper': '1.0.0' },
+      dsh: { profile: { bundles: names } },
+    }))
+    const manifests = {
+      'dsh-fish-nursery': { name: 'dsh-fish-nursery', version: '1.0.0', description: '鲸鲸养成桌宠' },
+      'acme-helper': { name: 'acme-helper', version: '1.0.0', description: '通用工具箱，可放在任意部位' },
+    }
+    for (const name of names) {
+      const dir = path.join(root, 'node_modules', ...name.split('/'))
+      await fs.mkdir(dir, { recursive: true })
+      await fs.writeFile(path.join(dir, 'package.json'), JSON.stringify(manifests[name]))
+    }
+    const cat = await buildCatalog({ profileDir: root })
+    const fish = cat.items.find(item => item.id === 'dsh-fish-nursery')
+    assert.equal(fish.slot, 'waist', 'fish nursery matches the waist slot purpose: desktop pet / trinket')
+    assert.equal(fish.recommendedSlot, 'waist')
+    assert.equal(fish.recommendationExact, true)
+    const helper = cat.items.find(item => item.id === 'acme-helper')
+    assert.equal(helper.slot, 'head', 'a generic toolkit is guessed into head by keyword')
+    assert.equal(helper.recommendationExact, false, 'keyword guesses must not be treated as explicit recommendations')
   } finally {
     await fs.rm(root, { recursive: true, force: true })
   }
@@ -186,4 +219,42 @@ test('an active red or yellow finding still outranks an exempted rule on the sam
   assert.equal(cross.marks.C, 'yellow')
   assert.equal(cross.summary.yellowPairs, 1)
   assert.equal(cross.summary.exemptPairs, 1)
+})
+
+test('every slot carries a concrete purpose line so the panel can say what belongs there', () => {
+  assert.equal(SLOTS.length, 8)
+  const focuses = SLOTS.map(slot => slot.focus)
+  for (const slot of SLOTS) {
+    assert.equal(typeof slot.focus, 'string', `${slot.id} needs focus text`)
+    assert.ok(slot.focus.trim().length >= 12, `${slot.id} focus should name concrete capabilities`)
+  }
+  assert.equal(new Set(focuses).size, SLOTS.length, 'slots should not share the same purpose line')
+})
+
+test('only memory and long-context carry the heart marker, and the marker never changes their slot or starter state', async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'loadout-rack-heart-'))
+  const names = ['meow-memory', 'billion-context', 'dsh-image-gen', 'dsh-whale-widget']
+  try {
+    await fs.writeFile(path.join(root, 'package.json'), JSON.stringify({
+      dependencies: Object.fromEntries(names.map(name => [name, '1.0.0'])),
+      dsh: { profile: { bundles: names } },
+    }))
+    for (const name of names) {
+      const dir = path.join(root, 'node_modules', name)
+      await fs.mkdir(dir, { recursive: true })
+      await fs.writeFile(path.join(dir, 'package.json'), JSON.stringify({ name, version: '1.2.3', description: 'demo' }))
+    }
+    const cat = await buildCatalog({ profileDir: root })
+    assert.deepEqual(cat.items.filter(item => item.heart === true).map(item => item.id).sort(), ['billion-context', 'meow-memory'])
+    for (const id of ['meow-memory', 'billion-context']) {
+      const item = cat.items.find(entry => entry.id === id)
+      assert.equal(item.slot, 'chest')
+      assert.equal(item.recommendedSlot, 'chest')
+      assert.equal(item.starter, true)
+      assert.equal(item.trinket, false)
+    }
+    for (const id of ['dsh-image-gen', 'dsh-whale-widget']) assert.equal(cat.items.find(item => item.id === id).heart, false)
+  } finally {
+    await fs.rm(root, { recursive: true, force: true })
+  }
 })

@@ -336,7 +336,7 @@ export function apply(ctx) {
     if (!tools || typeof tools.register !== 'function') return
     tools.register({
       name: 'loadout_rack_catalog',
-      description: '读取 DSH 装备栏的真实本机插件启用状态、推荐部位与冲突规则。只读，不改配置、不安装、不卸载。',
+      description: '读取 DSH 装备栏的真实本机插件启用状态、八个部位各自的用途指向、推荐部位与冲突规则。只读，不改配置、不安装、不卸载。',
       parameters: { type: 'object', properties: {}, additionalProperties: false },
       output: {
         schema: { type: 'object', additionalProperties: true },
@@ -349,14 +349,16 @@ export function apply(ctx) {
           const disabled = catalog.items.filter(item => item.installed && !item.enabled).length
           const starter = catalog.items.filter(item => item.starter).length
           const trinkets = catalog.items.filter(item => item.trinket).length
+          const placements = SLOTS.map(slot => `${slot.title}（${slot.role}）：${slot.focus || '未填写用途'}`)
           return {
             ok: true,
-            text: `DSH 装备栏目录：${catalog.items.length} 个本机外部插件，${SLOTS.length} 个部位；实际启用 ${enabled} 个，已安装但停用 ${disabled} 个，检测规则 ${CONFLICTS.length} 组。`,
+            text: `DSH 装备栏目录：${catalog.items.length} 个本机外部插件，${SLOTS.length} 个部位；实际启用 ${enabled} 个，已安装但停用 ${disabled} 个，检测规则 ${CONFLICTS.length} 组。\n各部位用途：\n` + placements.map(line => '· ' + line).join('\n'),
             count: catalog.items.length,
             enabled,
             disabled,
             starter,
             trinkets,
+            slots: SLOTS.map(slot => ({ id: slot.id, title: slot.title, role: slot.role, focus: slot.focus || '' })),
           }
         } catch (error) {
           return { ok: false, text: '读取装备栏真实状态失败：' + messageOf(error) }

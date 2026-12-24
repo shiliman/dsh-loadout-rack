@@ -194,6 +194,47 @@ test('confirmPlan batches local moves and real toggles: disables before enables,
   assert.equal(host.enabled['meow-memory'], true)
 })
 
+test('confirmPlan status line also warns about curated parts left in the wrong slot', async() => {
+  const host = makeHost()
+  const { api } = loadClient(host)
+  api.togglePlan('dsh-paper-reader', 'back')   // 启用时摆到了非推荐位
+  const result = await api.confirmPlan()
+  assert.equal(result.ok, true)
+  assert.equal(host.enabled['dsh-paper-reader'], true)
+  const notice = api.getState().planNotice
+  assert.match(notice, /已同步到本机 DSH：启用 1 项，停用 0 项/)
+  assert.match(notice, /注意：有 1 件放错部位/)
+  assert.match(notice, /「论文阅读」现在放「背包」→ 应放「双臂」/)
+  assert.match(notice, /只移动摆放，不改启停/)
+})
+
+test('unregistered parts keep guessed recommendations advisory while curated slots are still flagged', async() => {
+  const host = makeHost({}, {
+    catalog: () => {
+      const base = catalogWith({})
+      base.items.push({
+        id: 'acme-helper', title: 'acme helper', description: '通用工具箱，可放在任意部位',
+        slot: 'head', recommendedSlot: 'head', recommendationExact: false,
+        installed: true, enabled: true, manageable: true, availability: 'profile',
+      })
+      return reply(200, base)
+    },
+  })
+  const { api } = loadClient(host)
+  await api.loadCatalog()
+  let state = api.getState()
+  assert.equal(state.layout['acme-helper'], 'head')
+  assert.equal(api.recommendedSlotOf(state.catalog, 'acme-helper'), 'head')
+  assert.equal(api.strictRecommendedSlotOf(state.catalog, 'acme-helper'), null)
+  await api.movePart('acme-helper', 'chest')
+  state = api.getState()
+  assert.equal(state.layout['acme-helper'], 'chest')
+  assert.deepEqual(Array.from(api.placementMismatches(state.catalog, state.layout), entry => entry.id), [], 'a guessed slot never becomes a misplacement error')
+  await api.movePart('meow-memory', 'back')
+  state = api.getState()
+  assert.deepEqual(Array.from(api.placementMismatches(state.catalog, state.layout), entry => entry.id), ['meow-memory'], 'curated recommendations remain strict')
+})
+
 test('a partial batch failure stops, reports how far it got, and keeps the real state visible', async() => {
   const host = makeHost({}, {
     toggle: (body, enabled) => {
@@ -303,7 +344,8 @@ test('a confirm with only local moves never claims it synced anything to DSH', a
   assert.equal(host.toggles().length, 0)
   const state = api.getState()
   assert.equal(state.layout['meow-memory'], 'head')
-  assert.equal(state.planNotice, '已完成本地摆放：换位 1 项；没有改动 DSH 的启停。')
+  assert.ok(state.planNotice.startsWith('已完成本地摆放：换位 1 项；没有改动 DSH 的启停。'))
+  assert.match(state.planNotice, /注意：有 1 件放错部位：「记忆库」现在放「颅部」→ 应放「胸腔」/)
   assert.doesNotMatch(state.planNotice, /同步到本机 DSH/)
 })
 
@@ -357,4 +399,66 @@ test('while a catalog refresh is in flight, moves, resets and confirms are refus
   assert.equal(state.loading, false)
   assert.equal(state.error, '')
   assert.equal(state.layout['meow-memory'], 'chest')
+})
+
+test('enabling a part into a slot that does not match its purpose is flagged immediately in the notice', async() => {
+  const host = makeHost()
+  const { api } = loadClient(host)
+  const outcome = await api.movePart('dsh-paper-reader', 'head')
+  assert.equal(outcome.ok, true)
+  const state = api.getState()
+  assert.equal(state.layout['dsh-paper-reader'], 'head', 'the requested placement is kept, nothing is silently moved')
+  const wrong = api.placementMismatches(state.catalog, state.layout)
+  assert.equal(wrong.length, 1)
+  assert.equal(wrong[0].id, 'dsh-paper-reader')
+  assert.equal(wrong[0].expected, 'arms')
+  assert.equal(wrong[0].actual, 'head')
+  assert.match(state.planNotice, /放错部位/)
+  assert.match(state.planNotice, /推荐部位是「双臂」/)
+  assert.match(state.planNotice, /放回推荐位/)
+})
+
+test('auto-placing a misplaced enabled part is a local move, clears the warning, and never calls the host', async() => {
+  const host = makeHost()
+  const { api } = loadClient(host)
+  api.movePart('meow-memory', 'head')
+  const before = api.getState()
+  assert.equal(before.layout['meow-memory'], 'head')
+  assert.equal(api.placementMismatches(before.catalog, before.layout).length, 1)
+  api.autoPlace('meow-memory')
+  const after = api.getState()
+  assert.equal(after.layout['meow-memory'], 'chest')
+  assert.equal(api.placementMismatches(after.catalog, after.layout).length, 0)
+  assert.equal(host.toggles().length, 0, 'moving an already-enabled part must not toggle anything')
+})
+
+test('misplacement checks ignore disabled parts and unknown items, and reset counts only real placements', async() => {
+  const host = makeHost({'dsh-paper-reader': false})
+  const { api } = loadClient(host, { 'dsh-paper-reader': 'head' })
+  let state = api.getState()
+  assert.equal(state.layout['dsh-paper-reader'], null, 'a disabled plugin is not on the body')
+  assert.equal(api.placementMismatches(state.catalog, state.layout).length, 0)
+  assert.equal(api.placementMismatches(state.catalog, { 'no-such-plugin': 'head' }).length, 0)
+  api.movePart('meow-memory', 'back')
+  state = api.getState()
+  assert.equal(api.placementMismatches(state.catalog, state.layout).length, 1)
+  api.resetLayout()
+  state = api.getState()
+  assert.equal(api.placementMismatches(state.catalog, state.layout).length, 0)
+})
+
+test('runtime plan add lists show disabled parts whose recommended slot is this bay first', async() => {
+  const host = makeHost()
+  const { api } = loadClient(host)
+  const s = api.getState()
+  // 初始：图像工坊/记忆库已启用；论文阅读、鲸鲸挂件已停用。
+  assert.deepEqual(api.planCandidates(s.catalog, s.layout, s.plan, 'arms').map(item => item.id), ['dsh-paper-reader', 'meow-memory', 'dsh-whale-widget'])
+  const reader = s.catalog.items.find(item => item.id === 'dsh-paper-reader')
+  const memory = s.catalog.items.find(item => item.id === 'meow-memory')
+  assert.equal(api.planCandidateFit(s.catalog, s.layout, 'arms', reader), true)
+  assert.equal(api.planCandidateFit(s.catalog, s.layout, 'arms', memory), false, 'enabled in chest is not an unmounted fit')
+  // 预选后该件进入草稿，不再出现在加了本部位的候选里。
+  api.togglePlan('dsh-paper-reader', 'arms')
+  const after = api.getState()
+  assert.equal(api.planCandidates(after.catalog, after.layout, after.plan, 'arms').some(item => item.id === 'dsh-paper-reader'), false)
 })

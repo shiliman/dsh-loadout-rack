@@ -179,6 +179,9 @@
 .lr-plan-add-list{margin-top:4px;max-height:128px;overflow:auto;display:flex;flex-direction:column;gap:3px;padding-right:2px;scrollbar-width:thin}
 .lr-plan-candidate{appearance:none;display:flex;align-items:center;gap:6px;width:100%;border:1px dashed rgba(132,166,192,.28);border-radius:8px;padding:4px 6px;background:rgba(9,19,30,.32);color:#a9c4d8;font-size:11px!important;line-height:1.35;cursor:pointer;text-align:left}
 .lr-plan-candidate:hover{border-color:rgba(255,207,108,.5);color:#ffe9bb;background:rgba(88,63,24,.26)}
+.lr-plan-candidate.is-fit-here{border:1px solid rgba(255,207,108,.78);color:#ffe9bb;background:linear-gradient(90deg,rgba(104,76,28,.55),rgba(52,44,28,.32));box-shadow:0 0 0 1px rgba(255,207,108,.12),0 0 12px rgba(255,184,76,.12)}
+.lr-plan-candidate.is-fit-here:hover{border-color:rgba(255,224,150,.96);color:#fff3d4;background:rgba(110,80,32,.58)}
+.lr-plan-candidate.is-fit-here small{opacity:.95;color:#ffd98f;font-weight:650}
 .lr-plan-candidate small{margin-left:auto;font-size:9px;opacity:.68;white-space:nowrap}
 .lr-plan-current{margin-top:5px;padding:4px 6px;border-radius:7px;background:rgba(7,15,24,.42);font-size:10px;color:#7895aa;line-height:1.5}
 .lr-plan-actions{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:8px;flex:0 0 auto}
@@ -199,6 +202,33 @@
 .lr-search::placeholder{color:#627a8f}
 .lr-tray-list{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px;padding-right:4px;scrollbar-width:thin;scrollbar-color:rgba(102,142,172,.45) transparent}
 .lr-tray-empty{padding:22px 8px;text-align:center;color:#748da2;font-size:12px;line-height:1.7}
+/* 放错部位：橙色虚线，和检测红黄绿分开；不依赖是否点过兼容性检测 */
+.lr-bay-count.has-wrong{color:#ffbf8a;font-weight:700}
+.lr-bay.has-misplaced{border-color:rgba(255,159,110,.5);outline:1px dashed rgba(255,159,110,.72);outline-offset:-1px;box-shadow:inset 0 0 0 1px rgba(255,159,110,.1)}
+.lr-bay-focus{position:relative;margin:-3px 0 5px;font-size:10px;line-height:1.45;color:#8fb0c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lr-chip.is-misplaced{border-style:dashed;border-color:rgba(255,159,110,.8);box-shadow:inset 0 0 0 1px rgba(255,159,110,.12)}
+.lr-chip.is-misplaced .lr-chip-mark{background:rgba(112,58,24,.9);color:#ffc08f}
+.lr-chip.is-misplaced.is-red,.lr-chip.is-misplaced.is-yellow{border-style:dashed}
+.lr-chip-wrong{flex:0 0 auto;padding:1px 5px;border-radius:5px;font-size:9px;font-weight:760;line-height:1.45;color:#ffd0a8;background:rgba(120,55,20,.62);border:1px solid rgba(255,159,110,.42);white-space:nowrap}
+.lr-misplaced{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;padding:8px 11px;border-radius:12px;border:1px dashed rgba(255,159,110,.6);background:rgba(58,32,20,.55);color:#ffd9bf;font-size:11px;line-height:1.5}
+.lr-misplaced-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.lr-misplaced-head b{color:#ffbf8a;font-size:12px;font-weight:760}
+.lr-misplaced-head span{color:#c99a7c;font-size:10px}
+.lr-misplaced-list{display:flex;flex-wrap:wrap;gap:5px}
+.lr-misplaced-item{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:26px;padding:2px 5px 2px 8px;border-radius:8px;border:1px solid rgba(255,159,110,.28);background:rgba(35,22,18,.6)}
+.lr-misplaced-item b{font-weight:700;color:#ffe8d5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.lr-misplaced-item>span{color:#d3a586;white-space:nowrap}
+.lr-misplaced-item button{flex:0 0 auto;border:1px solid rgba(255,177,124,.5);background:rgba(100,52,24,.62);color:#ffe0c4;border-radius:6px;padding:1px 7px;font-size:10px!important;cursor:pointer;white-space:nowrap}
+.lr-misplaced-item button:hover{border-color:#ffc08f;color:#fff}
+.lr-misplaced-item button:disabled{opacity:.5;cursor:default}
+.lr-legend i.wrong{background:#ff9f6e}
+.lr-node.is-misplaced .lr-node-btn{border-color:rgba(255,159,110,.64);box-shadow:0 0 0 1px rgba(255,159,110,.14),0 8px 22px rgba(0,0,0,.3)}
+.lr-node-role.has-wrong{letter-spacing:0;color:#ffb08a;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.lr-node-pop-focus{display:flex;gap:6px;justify-content:space-between;align-items:flex-start;font-size:10px;line-height:1.5;color:#9fc0d6;flex:0 0 auto}
+.lr-node-pop-focus.has-wrong{color:#ffc39c;flex-direction:column;gap:2px}
+.lr-node-pop-focus b{flex:0 0 auto;color:#ffb27f;font-weight:760;white-space:nowrap}
+.lr-side-row em.wrong{color:#ffb08a}
+.lr-side-wrong{flex:0 0 auto;margin-top:2px;padding:5px 8px;border-radius:8px;border:1px dashed rgba(255,159,110,.45);background:rgba(58,32,20,.45);color:#ffc9a3;font-size:10px;line-height:1.55}
 .lr-chip{appearance:none;border:1px solid rgba(132,166,192,.22);border-radius:9px;background:rgba(26,42,59,.82);color:#d7e6f3;min-height:29px;padding:4px 8px 4px 7px;font-size:12px!important;line-height:1.25;display:inline-flex;align-items:center;gap:6px;cursor:grab;text-align:left;transition:transform .12s ease,border-color .12s ease,background .12s ease,box-shadow .12s ease;user-select:none;max-width:100%}
 .lr-chip:hover{border-color:rgba(137,207,240,.55);background:rgba(32,55,77,.95)}
 .lr-chip:active{cursor:grabbing}
@@ -345,6 +375,7 @@
 .lr-node.is-exempt .lr-node-btn{border-style:dashed;border-color:rgba(142,205,255,.62);background:linear-gradient(135deg,rgba(19,40,58,.97),rgba(10,24,39,.95))}
 .lr-node.is-green .lr-node-btn{border-color:rgba(92,214,159,.38)}
 .lr-node.is-related .lr-node-btn{border-color:#6fe0ec;box-shadow:0 0 0 2px rgba(111,224,236,.36),0 0 22px rgba(76,202,229,.34),0 8px 22px rgba(0,0,0,.3)}
+.lr-node.is-misplaced .lr-node-btn{outline:1px dashed rgba(255,159,110,.72);outline-offset:-4px}
 .lr-node.is-related .lr-node-orb{box-shadow:0 0 0 2px #0a1a2a,0 0 0 4px #6fe0ec,0 0 14px #6fe0ec}
 .lr-node.is-related .lr-node-name{color:#b9f6ff}
 .lr-node.is-active{z-index:30}
@@ -364,6 +395,9 @@
 .lr-chip.lr-chip-orbit{font-size:11px!important;min-height:26px;padding:3px 7px 3px 5px;gap:4px;border-radius:7px;max-width:100%}
 .lr-chip.lr-chip-orbit .lr-chip-mark{width:16px;height:16px;flex-basis:16px;font-size:9px}
 .lr-chip.lr-chip-orbit.is-red{box-shadow:0 0 0 1px rgba(255,104,117,.18)}
+/* 「心脏」插件（记忆库 / 长上下文）：小块右上角一颗小星，只是标识，不改推荐位或启停。 */
+.lr-chip.is-heart{position:relative;padding-right:18px}
+.lr-chip.is-heart .lr-chip-heart{position:absolute;top:1px;right:4px;font:400 11px/1 'Segoe UI Symbol','Cambria Math',sans-serif;color:#ffe08a;text-shadow:0 0 6px rgba(255,214,120,.75);pointer-events:none}
 .lr-node-pop-hint{font-size:10px;line-height:1.55;color:#88a6bd;flex:0 0 auto}
 .lr-node-pop-empty{font-size:11px;line-height:1.55;color:#7e9bb2;flex:0 0 auto}
 @media (max-width:1080px){.lr-tray{width:186px;flex-basis:186px}.lr-grid{grid-template-columns:minmax(220px,1fr) minmax(170px,.8fr) minmax(220px,1fr)}.lr-bay-role{display:none}}
@@ -564,6 +598,12 @@
           : (desired ? `已启用「${item.title}」${targetSlot ? `，放进「${slotTitleOf(ui.catalog, targetSlot)}」` : ''}。` : `已停用「${item.title}」。插件文件没有卸载，可以随时再启用。`)
         if (data.restartRequired) notice += ` DSH 提示需要重新载入后才能完全生效${data.restartReason ? '：' + data.restartReason : ''}。`
         if (Array.isArray(data.warnings) && data.warnings.length) notice += ` 宿主提示：${data.warnings.join('；')}。`
+        if (desired === true && ui.layout[id]) {
+          const expected = strictRecommendedSlotOf(ui.catalog, id)
+          if (expected && expected !== ui.layout[id]) {
+            notice += ` 注意：「${item.title}」现在放在「${slotTitleOf(ui.catalog, ui.layout[id])}」，但推荐部位是「${slotTitleOf(ui.catalog, expected)}」（${slotFocusOf(ui.catalog, expected)}）。页面已标为放错部位；点「放回推荐位」只移动摆放，不改启停。`
+          }
+        }
         set({ busy: false, error: '', planNotice: notice })
         return { ok: true, changed: Boolean(data.changed), restartRequired: Boolean(data.restartRequired) }
       }
@@ -681,13 +721,25 @@
           || (plan && plan[item.id] === slotId))
       }
 
+      // 候选是否「正适合这个部位」：还没装在任何地方（实际位置为空，启用模式下即已停用），
+      // 且它的推荐位就是这里。人工核对过的和关键词猜出来的推荐都只作为候选建议，不触发错位报错。
+      function planCandidateFit(catalog, layout, slotId, item) {
+        const actual = (layout && layout[item.id]) || null
+        return !actual && Boolean(slotId) && recommendedSlotOf(catalog, item.id) === slotId
+      }
+
       // 「＋ 加零件到此部位」的可选来源：当前和草稿都不在本组的零件，供预选装入或换位。
+      // 正适合本站的排最上面；同档内保持目录原有顺序，已装在别处的不会被当成«适合这里»提前。
       function planCandidates(catalog, layout, plan, slotId) {
-        return catalog.items.filter(item => {
-          const actual = (layout && layout[item.id]) || null
-          const desired = (plan && Object.prototype.hasOwnProperty.call(plan, item.id)) ? (plan[item.id] || null) : actual
-          return actual !== slotId && desired !== slotId
-        })
+        return catalog.items
+          .map((item, order) => {
+            const actual = (layout && layout[item.id]) || null
+            const desired = (plan && Object.prototype.hasOwnProperty.call(plan, item.id)) ? (plan[item.id] || null) : actual
+            return { item, order, eligible: actual !== slotId && desired !== slotId, fit: planCandidateFit(catalog, layout, slotId, item) }
+          })
+          .filter(entry => entry.eligible)
+          .sort((a, b) => (Number(b.fit) - Number(a.fit)) || (a.order - b.order))
+          .map(entry => entry.item)
       }
 
       function togglePlan(id, slot) {
@@ -761,6 +813,11 @@
           }
           if (restart.length) notice += ` 宿主提示部分插件需要重新载入后完全生效：${restart.join('；')}。`
           if (warnings.size) notice += ` 宿主提示：${Array.from(warnings).join('；')}。`
+          const stillMisplaced = placementMismatches(ui.catalog, ui.layout)
+          if (stillMisplaced.length) {
+            const sample = stillMisplaced.slice(0, 3).map(entry => `「${titleOf(ui.catalog, entry.id)}」现在放「${slotTitleOf(ui.catalog, entry.actual)}」→ 应放「${slotTitleOf(ui.catalog, entry.expected)}」`).join('；')
+            notice += ` 注意：有 ${stillMisplaced.length} 件放错部位：${sample}${stillMisplaced.length > 3 ? ' 等' : ''}。页面已标出；点提示条里的「放回推荐位」只移动摆放，不改启停。`
+          }
           set({ busy: false, error: '', planNotice: notice })
           return { ok: true, applied: done, total: summary.total }
         }
@@ -817,9 +874,34 @@
         return valid(item.slot) ? item.slot : null
       }
 
+      // 「放错部位」只对人工核对过的明确推荐（KNOWN）报错；未登记或通用插件的 guessSlot 只用于自动就位建议。
+      function strictRecommendedSlotOf(catalog, id) {
+        const item = catalog && catalog.items.find(entry => entry.id === id)
+        if (!item || item.recommendationExact === false) return null
+        return recommendedSlotOf(catalog, id)
+      }
+
       function slotTitleOf(catalog, slotId) {
         const slot = catalog && catalog.slots.find(entry => entry.id === slotId)
         return slot ? slot.title : slotId
+      }
+
+      function slotFocusOf(catalog, slotId) {
+        const slot = catalog && catalog.slots.find(entry => entry.id === slotId)
+        return slot && slot.focus ? slot.focus : ''
+      }
+
+      // 放错部位只看「摆在哪里」和「明确推荐的部位」，与冲突检测无关：启用那一刻就能标出来。
+      function placementMismatches(catalog, layout) {
+        if (!catalog || !Array.isArray(catalog.items) || !catalog.slots || !layout) return []
+        const out = []
+        for (const item of catalog.items) {
+          const actual = layout[item.id]
+          if (!actual) continue
+          const expected = strictRecommendedSlotOf(catalog, item.id)
+          if (expected && expected !== actual) out.push({ id: item.id, title: item.title || item.id, expected, actual })
+        }
+        return out
       }
 
       // 把一枚零件自动放进它的推荐部位；没有可用推荐时什么都不做（绝不会误当成卸下）。
@@ -870,6 +952,7 @@
         const pickedId = ui.dragId || ui.selected || null
         const autoSlot = pickedId ? recommendedSlotOf(catalog, pickedId) : null
         const cuedSlots = orbitRelatedSlots(catalog, layout, relatedIds)
+        const mismatches = placementMismatches(catalog, layout)
         const nodes = []
         for (const slotId of SLOT_ORDER) {
           const meta = ORBIT_NODES[slotId]
@@ -928,9 +1011,13 @@
           const open = activeId === slotId
           const cued = cuedSlots.has(slotId)
           const placement = orbitPopoverPlacement(meta)
+          const wrongs = mismatches.filter(entry => entry.actual === slotId)
+          const wrongLine = wrongs.length
+            ? `\n放错部位 ${wrongs.length} 件：` + wrongs.map(entry => `「${entry.title}」应放「${slotTitleOf(catalog, entry.expected)}」`).join('；')
+            : ''
           cards.push(h('div', {
-            key: slotId, 'data-orbit-slot': slotId, 'aria-label': `${slot.title} ${slot.role}`,
-            className: 'lr-node is-' + meta.side + (status ? ' is-' + status : '') + (open ? ' is-active' : '') + (cued ? ' is-related' : '') + (placement.up ? ' is-up' : ''),
+            key: slotId, 'data-orbit-slot': slotId, 'aria-label': `${slot.title} ${slot.role}${slot.focus ? '：' + slot.focus : ''}`,
+            className: 'lr-node is-' + meta.side + (status ? ' is-' + status : '') + (open ? ' is-active' : '') + (cued ? ' is-related' : '') + (wrongs.length ? ' is-misplaced' : '') + (placement.up ? ' is-up' : ''),
             style: { top: meta.top + 'px', '--nc': color, '--nc-dim': hexToRgba(color, 0.25), '--lr-pop-max': placement.maxHeight + 'px' },
             onMouseEnter: () => setHover(slotId),
             onMouseLeave: () => setHover(current => current === slotId ? null : current),
@@ -954,7 +1041,7 @@
             h('button', {
               type: 'button', className: 'lr-node-btn', 'data-orbit-trigger': slotId,
               'aria-expanded': open, 'aria-haspopup': 'true',
-              title: `${slot.title} · ${ids.length ? ids.length + ' 件在位；悬停或点一下展开' : '空位；悬停或点一下展开'}${cued ? ' · 含相关零件' : ''}`,
+              title: `${slot.title} · ${slot.role}${slot.focus ? '：' + slot.focus : ''}${wrongLine}\n${ids.length ? ids.length + ' 件在位；悬停或点一下展开' : '空位；悬停或点一下展开'}${cued ? ' · 含相关零件' : ''}`,
               onClick: event => {
                 event.stopPropagation()
                 if (ui.selected) {
@@ -967,7 +1054,7 @@
               h('i', { className: 'lr-node-orb', 'aria-hidden': true }),
               h('span', { className: 'lr-node-copy' },
                 h('span', { className: 'lr-node-name' }, slot.title),
-                h('span', { className: 'lr-node-role' }, slot.code),
+                h('span', { className: 'lr-node-role' + (wrongs.length ? ' has-wrong' : '') }, wrongs.length ? `! 错${wrongs.length} 件` : slot.role),
               ),
               h('span', { className: 'lr-node-count' }, ids.length + ' 件'),
               h('span', { className: 'lr-node-chev', 'aria-hidden': true }, open ? '▴' : '▾'),
@@ -977,6 +1064,10 @@
                 h('b', null, slot.title + ' · ' + slot.code),
                 h('span', null, ids.length ? `${ids.length} 件在位` : '空位'),
               ),
+              h('div', { className: 'lr-node-pop-focus' + (wrongs.length ? ' has-wrong' : '') },
+                h('span', null, '用途：' + (slot.focus || slot.role)),
+                wrongs.length > 0 && h('b', null, `放错 ${wrongs.length} 件`),
+              ),
               ids.length > 0
                 ? h('div', { className: 'lr-node-pop-chips' },
                   ...ids.map(id => {
@@ -984,11 +1075,13 @@
                     if (!item) return null
                     const mark = result ? result.marks[id] : ''
                     const symbol = mark === 'red' ? '✕' : mark === 'yellow' ? '!' : mark === 'exempt' ? '免' : mark === 'green' ? '✓' : '·'
+                    const expected = strictRecommendedSlotOf(catalog, id)
+                    const misplaced = Boolean(expected && expected !== slotId)
                     return h('button', {
                       type: 'button', key: id, draggable: true, 'data-part': id,
-                      className: 'lr-chip lr-chip-orbit' + (mark ? ' is-' + mark : '') + (ui.selected === id ? ' is-picked' : '') + (relatedIds.includes(id) ? ' is-related' : ''),
+                      className: 'lr-chip lr-chip-orbit' + (mark ? ' is-' + mark : '') + (item.heart ? ' is-heart' : '') + (ui.selected === id ? ' is-picked' : '') + (relatedIds.includes(id) ? ' is-related' : '') + (misplaced ? ' is-misplaced' : ''),
                       'aria-pressed': ui.selected === id,
-                      title: `${item.title}\n${item.id}${item.version ? ' · v' + item.version : ''}${item.description ? '\n' + item.description : ''}`,
+                      title: `${item.title}\n${item.id}${item.version ? ' · v' + item.version : ''}${item.heart ? '\n★ 心脏插件：记忆与上下文的核心' : ''}${item.description ? '\n' + item.description : ''}${misplaced ? `\n放错部位：应放「${slotTitleOf(catalog, expected)}」（${slotFocusOf(catalog, expected)}）` : ''}`,
                       onClick: event => { event.stopPropagation(); selectPart(id) },
                       onDragStart: event => {
                         event.stopPropagation()
@@ -1000,6 +1093,8 @@
                     },
                       h('i', { className: 'lr-chip-mark', 'aria-hidden': true }, symbol),
                       h('span', { className: 'lr-chip-title' }, item.title),
+                      item.heart && h('span', { className: 'lr-chip-heart', 'aria-hidden': true }, '★'),
+                      misplaced && h('span', { className: 'lr-chip-wrong' }, '应放「' + slotTitleOf(catalog, expected) + '」'),
                     )
                   }),
                 )
@@ -1062,10 +1157,10 @@
                     const symbol = mark === 'red' ? '✕' : mark === 'yellow' ? '!' : mark === 'exempt' ? '免' : mark === 'green' ? '✓' : '·'
                     return h('button', {
                       type: 'button', key: id, draggable: true,
-                      className: 'lr-chip' + (mark ? ' is-' + mark : '') + (picked ? ' is-picked' : ''),
+                      className: 'lr-chip' + (mark ? ' is-' + mark : '') + (item.heart ? ' is-heart' : '') + (picked ? ' is-picked' : ''),
                       'aria-pressed': picked,
                       'data-part': id,
-                      title: `${item.title}\n${item.id}${item.version ? ' · v' + item.version : ''}${item.description ? '\n' + item.description : ''}`,
+                      title: `${item.title}\n${item.id}${item.version ? ' · v' + item.version : ''}${item.heart ? '\n★ 心脏插件：记忆与上下文的核心' : ''}${item.description ? '\n' + item.description : ''}`,
                       onClick: event => { event.stopPropagation(); set({ selected: picked ? null : id }) },
                       onDragStart: event => {
                         event.stopPropagation()
@@ -1077,6 +1172,7 @@
                     },
                       h('i', { className: 'lr-chip-mark', 'aria-hidden': true }, symbol),
                       h('span', { className: 'lr-chip-title' }, item.title),
+                      item.heart && h('span', { className: 'lr-chip-heart', 'aria-hidden': true }, '★'),
                     )
                   }),
               ),
@@ -1085,18 +1181,19 @@
         )
       }
 
-      function DetectionReport({ catalog, result, exemptions, onToggle }) {
+      function DetectionReport({ catalog, result, exemptions, onToggle, misplaced = 0 }) {
         if (!result) {
           return h('div', { className: 'lr-report is-idle', id: 'lr-report' },
             h('span', { className: 'lr-report-title' }, '还没检测'),
-            h('span', { className: 'lr-report-note' }, '现在怎么摆都不会报错。装好以后，点右上角「兼容性检测」，再让颜色和文字给结论。'),
+            h('span', { className: 'lr-report-note' }, '现在不报冲突错误；放错部位会随时用橙色虚线标出，不用等检测。装好以后点右上角「兼容性检测」，再让红黄绿给冲突结论。'),
           )
         }
         const s = result.summary
         const tone = s.redPairs ? 'red' : s.yellowPairs ? 'yellow' : (s.exemptPairs ? 'exempt' : 'clean')
-        const headline = s.redPairs || s.yellowPairs
+        const headline = (s.redPairs || s.yellowPairs
           ? `检测完成：未豁免冲突 ${s.redPairs + s.yellowPairs} 组（同槽 ${s.redPairs}，跨槽 ${s.yellowPairs}）` + (s.exemptPairs ? `；已豁免 ${s.exemptPairs} 组` : '')
-          : s.exemptPairs ? `检测完成：没有未豁免的冲突；已人工豁免 ${s.exemptPairs} 组，不计入告警` : '检测完成：已装的零件没有发现冲突'
+          : s.exemptPairs ? `检测完成：没有未豁免的冲突；已人工豁免 ${s.exemptPairs} 组，不计入告警` : '检测完成：已装的零件没有发现冲突')
+          + (misplaced > 0 ? `；另有 ${misplaced} 件放错部位（橙色虚线，不计入冲突）` : '')
         return h('div', { className: 'lr-report is-' + tone, id: 'lr-report' },
           h('span', { className: 'lr-report-title' }, headline),
           result.findings.length > 0 && h('div', { className: 'lr-findings' },
@@ -1169,9 +1266,9 @@
                 const recTitle = rec ? slotTitleOf(catalog, rec) : ''
                 return h('button', {
                   type: 'button', key: item.id, draggable: true,
-                  className: 'lr-chip lr-chip-tray' + (picked ? ' is-picked' : '') + (relatedIds.includes(item.id) ? ' is-related' : ''), 'aria-pressed': picked, 'data-part': item.id,
+                  className: 'lr-chip lr-chip-tray' + (item.heart ? ' is-heart' : '') + (picked ? ' is-picked' : '') + (relatedIds.includes(item.id) ? ' is-related' : ''), 'aria-pressed': picked, 'data-part': item.id,
                   'data-recommended-slot': rec || '',
-                  title: `${item.title}\n${item.id}${item.version ? ' · v' + item.version : ''}${recTitle ? '\n推荐位置：' + recTitle + (runtime ? '' : '（近似建议）') : ''}${item.trinket ? '\n腰间饰品候选' : ''}${item.description ? '\n' + item.description : ''}`,
+                  title: `${item.title}\n${item.id}${item.version ? ' · v' + item.version : ''}${item.heart ? '\n★ 心脏插件：记忆与上下文的核心' : ''}${recTitle ? '\n推荐位置：' + recTitle + (runtime ? '' : '（近似建议）') : ''}${item.trinket ? '\n腰间饰品候选' : ''}${item.description ? '\n' + item.description : ''}`,
                   onClick: event => { event.stopPropagation(); selectPart(item.id) },
                   onDoubleClick: event => { event.stopPropagation(); autoPlace(item.id) },
                   onDragStart: event => {
@@ -1184,6 +1281,7 @@
                 },
                   h('i', { className: 'lr-chip-mark', 'aria-hidden': true }, item.trinket ? '✦' : '·'),
                   h('span', { className: 'lr-chip-title' }, item.title),
+                  item.heart && h('span', { className: 'lr-chip-heart', 'aria-hidden': true }, '★'),
                   recTitle && h('span', { className: 'lr-chip-rec', title: runtime ? '推荐位置：点中央角色或拖到那里启用并放好' : '推荐位置（近似建议）：点中央角色或拖到那里自动就位' }, '→ ' + recTitle),
                 )
               }),
@@ -1260,15 +1358,19 @@
                       h('div', { className: 'lr-plan-add-list' },
                         ...candidates.map(item => {
                           const actual = (layout && layout[item.id]) || null
+                          const fit = planCandidateFit(catalog, layout, slot.id, item)
+                          const actionTitle = actual
+                            ? `预选：从「${slotTitleOf(catalog, actual)}」换到「${slot.title}」；确认前不改 DSH`
+                            : (runtime ? `预选：启用并放进「${slot.title}」；确认前不会改动 DSH` : `预选：装进「${slot.title}」；确认前不会落盘`)
                           return h('button', {
-                            type: 'button', key: item.id, className: 'lr-plan-candidate', 'data-plan-add': item.id, 'data-plan-target': slot.id,
-                            title: actual
-                              ? `预选：从「${slotTitleOf(catalog, actual)}」换到「${slot.title}」；确认前不改 DSH`
-                              : (runtime ? `预选：启用并放进「${slot.title}」；确认前不会改动 DSH` : `预选：装进「${slot.title}」；确认前不会落盘`),
+                            type: 'button', key: item.id,
+                            className: 'lr-plan-candidate' + (fit ? ' is-fit-here' : ''),
+                            'data-plan-add': item.id, 'data-plan-target': slot.id, 'data-plan-fit': fit ? '1' : undefined,
+                            title: fit ? `${actionTitle}（它的推荐位置就是「${slot.title}」）` : actionTitle,
                             onClick: event => { event.stopPropagation(); togglePlan(item.id, slot.id) },
                           },
                             h('span', null, '＋ ' + item.title),
-                            h('small', null, actual ? slotTitleOf(catalog, actual) : (runtime ? '已停用' : '待装')),
+                            h('small', null, fit ? '★ 推荐此位' : (actual ? slotTitleOf(catalog, actual) : (runtime ? '已停用' : '待装'))),
                           )
                         }),
                       ),
@@ -1330,6 +1432,7 @@
         const autoSlot = (s.dragId || s.selected) ? recommendedSlotOf(cat, s.dragId || s.selected) : null
         const selectedRec = s.selected ? recommendedSlotOf(cat, s.selected) : null
         const centerName = s.view.mode === 'grid' ? '中央鲸鱼' : '中央大肥鱼'
+        const mismatches = cat ? placementMismatches(cat, layout) : []
         const body = !cat
           ? h('div', { className: 'lr-loading' }, s.error || '正在读取本机插件目录…')
           : h('div', { className: 'lr-main' },
@@ -1344,9 +1447,10 @@
                     const ids = cat.items.filter(item => layout[item.id] === slotId).map(item => item.id)
                     const status = slotStatus(result, ids)
                     const canOpen = Boolean(s.selected)
+                    const wrongs = mismatches.filter(entry => entry.actual === slotId)
                     nodes.push(h('section', {
-                      key: slotId, 'data-slot': slotId, 'aria-label': `${slot.title} ${slot.role}`,
-                      className: 'lr-bay' + (status ? ' is-' + status : '') + (canOpen ? ' lr-can-open' : ''),
+                      key: slotId, 'data-slot': slotId, 'aria-label': `${slot.title} ${slot.role}${slot.focus ? '：' + slot.focus : ''}`,
+                      className: 'lr-bay' + (status ? ' is-' + status : '') + (canOpen ? ' lr-can-open' : '') + (wrongs.length ? ' has-misplaced' : ''),
                       onClick: () => { if (ui.selected) movePart(ui.selected, slotId) },
                       onDragOver: event => { if (ui.dragId) { event.preventDefault(); event.dataTransfer.dropEffect = 'move' } },
                       onDrop: event => {
@@ -1359,9 +1463,10 @@
                       h('header', { className: 'lr-bay-head' },
                         h('span', { className: 'lr-bay-code' }, slot.code),
                         h('span', { className: 'lr-bay-name' }, slot.title),
-                        h('span', { className: 'lr-bay-role' }, slot.role),
-                        h('span', { className: 'lr-bay-count' }, ids.length + ' 件'),
+                        h('span', { className: 'lr-bay-role', title: slot.focus ? '部位用途：' + slot.focus : undefined }, slot.role),
+                        h('span', { className: 'lr-bay-count' + (wrongs.length ? ' has-wrong' : ''), title: wrongs.length ? `放错 ${wrongs.length} 件` : undefined }, ids.length + ' 件' + (wrongs.length ? ` · 错${wrongs.length}` : '')),
                       ),
+                      h('div', { className: 'lr-bay-focus', title: slot.focus ? '部位用途：' + slot.focus : undefined }, slot.focus || ''),
                       h('div', { className: 'lr-bay-chips' },
                         ids.length === 0
                           ? h('div', { className: 'lr-bay-empty' }, canOpen ? '点这里，把选中的零件装进来' : '空位 · 从左侧拖一枚零件进来')
@@ -1370,11 +1475,13 @@
                             const mark = result ? result.marks[id] : ''
                             const picked = s.selected === id
                             const symbol = mark === 'red' ? '✕' : mark === 'yellow' ? '!' : mark === 'exempt' ? '免' : mark === 'green' ? '✓' : '·'
+                            const expected = strictRecommendedSlotOf(cat, id)
+                            const misplaced = Boolean(expected && expected !== slotId)
                             return h('button', {
                               type: 'button', key: id, draggable: true,
-                              className: 'lr-chip' + (mark ? ' is-' + mark : '') + (picked ? ' is-picked' : '') + (s.relatedIds.includes(id) ? ' is-related' : ''),
+                              className: 'lr-chip' + (mark ? ' is-' + mark : '') + (item.heart ? ' is-heart' : '') + (picked ? ' is-picked' : '') + (s.relatedIds.includes(id) ? ' is-related' : '') + (misplaced ? ' is-misplaced' : ''),
                               'aria-pressed': picked, 'data-part': id,
-                              title: `${item.title}\n${item.id}${item.version ? ' · v' + item.version : ''}${item.description ? '\n' + item.description : ''}`,
+                              title: `${item.title}\n${item.id}${item.version ? ' · v' + item.version : ''}${item.heart ? '\n★ 心脏插件：记忆与上下文的核心' : ''}${item.description ? '\n' + item.description : ''}${misplaced ? `\n放错部位：应放「${slotTitleOf(cat, expected)}」（${slotFocusOf(cat, expected)}）` : ''}`,
                               onClick: event => { event.stopPropagation(); selectPart(id) },
                               onDragStart: event => {
                                 event.stopPropagation()
@@ -1386,6 +1493,8 @@
                             },
                               h('i', { className: 'lr-chip-mark', 'aria-hidden': true }, symbol),
                               h('span', { className: 'lr-chip-title' }, item.title),
+                              item.heart && h('span', { className: 'lr-chip-heart', 'aria-hidden': true }, '★'),
+                              misplaced && h('span', { className: 'lr-chip-wrong' }, '应放「' + slotTitleOf(cat, expected) + '」'),
                             )
                           }),
                       ),
@@ -1433,7 +1542,30 @@
                   h('span', null, h('i', { className: 'red' }), '同部位冲突'),
                   h('span', null, h('i', { className: 'yellow' }), '跨部位冲突'),
                   h('span', null, h('i', { className: 'exempt' }), '已豁免（不计冲突）'),
+                  h('span', null, h('i', { className: 'wrong' }), '放错部位'),
                   h('span', null, h('i'), '待检测'),
+                ),
+              ),
+              mismatches.length > 0 && h('div', { className: 'lr-misplaced', id: 'lr-misplaced', role: 'status', 'aria-live': 'polite' },
+                h('div', { className: 'lr-misplaced-head' },
+                  h('b', null, `放错部位 ${mismatches.length} 件`),
+                  h('span', null, '橙色虚线标出。它们已经启用，只是不在推荐的功能区；点「放回推荐位」只移动摆放，不改启停。'),
+                ),
+                h('div', { className: 'lr-misplaced-list' },
+                  ...mismatches.map(entry => {
+                    const expectedTitle = slotTitleOf(cat, entry.expected)
+                    const actualTitle = slotTitleOf(cat, entry.actual)
+                    const focus = slotFocusOf(cat, entry.expected)
+                    return h('span', { key: entry.id, className: 'lr-misplaced-item' },
+                      h('b', null, entry.title),
+                      h('span', { title: focus ? `「${expectedTitle}」用于：${focus}` : undefined }, `现在「${actualTitle}」→ 应放「${expectedTitle}」`),
+                      h('button', {
+                        type: 'button', disabled: s.busy || s.loading,
+                        title: `把「${entry.title}」放回推荐部位「${expectedTitle}」；只改摆放位置，不改动 DSH 启停`,
+                        onClick: event => { event.stopPropagation(); autoPlace(entry.id) },
+                      }, '放回推荐位'),
+                    )
+                  }),
                 ),
               ),
               s.relationInfo && s.relationInfo.groups.length > 0 && h('div', { className: 'lr-relinfo', role: 'status' },
@@ -1457,7 +1589,7 @@
                   )
                 }),
               ),
-              h(DetectionReport, { catalog: cat, result, exemptions: s.exemptions, onToggle: toggleExemption }),
+              h(DetectionReport, { catalog: cat, result, exemptions: s.exemptions, onToggle: toggleExemption, misplaced: mismatches.length }),
             ),
           )
         return ReactDOM.createPortal(h('div', {
@@ -1528,6 +1660,7 @@
         const placed = cat ? cat.items.filter(item => layout[item.id]) : []
         const tray = cat ? cat.items.length - placed.length : 0
         const trinkets = cat ? cat.items.filter(item => item.trinket).length : 0
+        const mismatches = cat ? placementMismatches(cat, layout) : []
         return h('div', { className: 'lr-side', 'data-plugin': 'dsh-loadout-rack' },
           h('div', { className: 'lr-side-head' },
             h('div', { className: 'lr-badge' }, h(GuideGlyph, { size: 26 })),
@@ -1561,13 +1694,20 @@
                 ...cat.slots.map(slot => {
                   const ids = placed.filter(item => layout[item.id] === slot.id).map(item => item.id)
                   const st = slotStatus(result, ids)
-                  return h('div', { key: slot.id, className: 'lr-side-row' + (st ? ' is-' + st : '') },
+                  const wrongs = mismatches.filter(entry => entry.actual === slot.id)
+                  return h('div', {
+                    key: slot.id, className: 'lr-side-row' + (st ? ' is-' + st : '') + (wrongs.length ? ' has-wrong' : ''),
+                    title: `${slot.title} · ${slot.role}${slot.focus ? '：' + slot.focus : ''}${wrongs.length ? `\n放错 ${wrongs.length} 件：` + wrongs.map(entry => `「${entry.title}」应放「${slotTitleOf(cat, entry.expected)}」`).join('；') : ''}`,
+                  },
                     h('i', { style: { background: slot.color } }),
                     h('b', null, slot.title),
                     h('span', null, slot.role),
-                    h('em', { className: st || '' }, ids.length + (runtime ? ' 个' : ' 件')),
+                    h('em', { className: (st || '') + (wrongs.length ? ' wrong' : '') }, ids.length + (runtime ? ' 个' : ' 件') + (wrongs.length ? ` · 错${wrongs.length}` : '')),
                   )
                 }),
+                mismatches.length > 0 && h('div', { className: 'lr-side-wrong', role: 'status' },
+                  `放错部位 ${mismatches.length} 件：` + mismatches.slice(0, 4).map(entry => `「${entry.title}」现在「${slotTitleOf(cat, entry.actual)}」应放「${slotTitleOf(cat, entry.expected)}」`).join('；') + (mismatches.length > 4 ? ' 等（打开装配台查看全部）' : ''),
+                ),
               ),
               h('div', { className: 'lr-side-card' },
                 h('div', { className: 'lr-side-pick' }, h('strong', null, result ? '这次检测：' : '状态：待检测')),
@@ -1607,9 +1747,13 @@
           cleanPlan,
           planSummary,
           planEntries,
-          planCandidates,
-          recommendedSlotOf,
-          slotTitleOf,
+        planCandidates,
+        planCandidateFit,
+        recommendedSlotOf,
+        strictRecommendedSlotOf,
+        slotTitleOf,
+          slotFocusOf,
+          placementMismatches,
           autoPlace,
           togglePlan,
           confirmPlan,

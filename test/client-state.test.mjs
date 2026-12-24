@@ -42,7 +42,7 @@ function loadClient() {
     { id: 'dsh-univer-office', slot: 'arms', starter: false },
     { id: 'dsh-video-storyboard', slot: 'back', starter: false },
   ]
-  const slots = ['head', 'eyes', 'ears', 'chest', 'arms', 'legs', 'back', 'waist'].map(id => ({ id }))
+  const slots = ['head', 'eyes', 'ears', 'chest', 'arms', 'legs', 'back', 'waist'].map(id => ({ id, focus: '用途说明-' + id }))
   const layout = api.defaultLayout({ items, slots })
   api.setState({ catalog: { ok: true, items, slots, conflicts: CONFLICTS, relations: RELATIONS }, layout, plan: { ...layout } })
   return { mod, api, store, items, slots }
@@ -284,6 +284,29 @@ test('auto placement uses the recommended bay and never turns a missing recommen
   assert.equal(api.recommendedSlotOf(cat, 'custom-none'), null)
   assert.equal(api.autoPlace('custom-none'), null)
   assert.equal(Object.prototype.hasOwnProperty.call(api.getState().layout, 'custom-none'), false)
+})
+
+test('plan add lists put unmounted parts that fit this slot on top, and only those are highlighted', () => {
+  const { api } = loadClient()
+  const s = api.getState()
+  const ids = slot => api.planCandidates(s.catalog, s.layout, s.plan, slot).map(item => item.id)
+  // 初始只有预装件在机身：论文阅读/画AI/文档/视频分镜还没装，前三件推荐位正是双臂 -> 最上面。
+  const arms = ids('arms')
+  assert.deepEqual(arms.slice(0, 3), ['dsh-paper-reader', 'dsh-drawai', 'dsh-univer-office'])
+  // 已装在胸腔的记忆库、推荐位在腰间的鲸鲸挂件等仍可选，但不抢高亮位，且保持目录顺序。
+  assert.deepEqual(arms.slice(3), ['meow-memory', 'dsh-whale-widget', 'dsh-video-storyboard'])
+  const fitIds = slot => api.planCandidates(s.catalog, s.layout, s.plan, slot).filter(item => api.planCandidateFit(s.catalog, s.layout, slot, item)).map(item => item.id)
+  assert.deepEqual(fitIds('arms'), ['dsh-paper-reader', 'dsh-drawai', 'dsh-univer-office'])
+  assert.deepEqual(fitIds('back'), ['dsh-video-storyboard'])
+  assert.deepEqual(fitIds('chest'), [])
+  // 已经装在别的地方的插件即使推荐位在这里，也不算「还没装、正适合这里」，不提前也不高亮。
+  const mountedElsewhere = { ...s.layout, 'dsh-image-gen': 'back' }
+  assert.equal(api.planCandidateFit(s.catalog, mountedElsewhere, 'arms', s.catalog.items.find(item => item.id === 'dsh-image-gen')), false)
+  assert.equal(api.planCandidateFit(s.catalog, mountedElsewhere, 'chest', s.catalog.items.find(item => item.id === 'meow-memory')), false)
+  // 关键词猜出来的推荐位仍可作为候选区的建议（不是错位硬规则）。
+  const guessed = { slots: [{ id: 'arms' }, { id: 'head' }], items: [{ id: 'guess', slot: 'arms', recommendedSlot: 'arms', recommendationExact: false }] }
+  assert.equal(api.planCandidateFit(guessed, { guess: null }, 'arms', guessed.items[0]), true)
+  assert.equal(api.planCandidateFit(guessed, { guess: null }, 'head', guessed.items[0]), false)
 })
 
 test('selecting a part highlights its explicit order and compatibility groups without changing detection colors', () => {
@@ -630,4 +653,54 @@ test('orbit leader lines never cross each other at any portrait gear', () => {
   }
   // 这次用户点名的两条：双臂卡在腰间卡上面。
   assert.ok(api.ORBIT_NODES.arms.top < api.ORBIT_NODES.waist.top)
+})
+
+test('placementMismatches compares actual placement with the recommended slot without running detection', () => {
+  const { api } = loadClient()
+  const cat = api.getState().catalog
+  assert.equal(api.placementMismatches(cat, api.getState().layout).length, 0)
+  const custom = { ...api.getState().layout, 'meow-memory': 'back', 'dsh-image-gen': null }
+  const wrong = api.placementMismatches(cat, custom)
+  assert.deepEqual(Array.from(wrong, entry => entry.id), ['meow-memory'])
+  assert.equal(wrong[0].expected, 'chest')
+  assert.equal(wrong[0].actual, 'back')
+  assert.equal(wrong[0].title, 'meow-memory')
+  // 没有推荐部位的零件、未摆放的零件都没错位。
+  const flexible = { slots: [{ id: 'arms' }, { id: 'waist' }], items: [{ id: 'free', title: '自由件' }, { id: 'pinned', title: '挂件', slot: 'waist' }] }
+  assert.equal(api.placementMismatches(flexible, { free: 'arms', pinned: null }).length, 0)
+  // 来源标记：猜出来的推荐位只用于自动就位，不算「放错部位」；人工核对的明确推荐位才算。
+  const mixed = { slots: [{ id: 'head' }, { id: 'back' }], items: [
+    { id: 'guess', title: '猜的', slot: 'head', recommendedSlot: 'head', recommendationExact: false },
+    { id: 'exact', title: '明确的', slot: 'head', recommendedSlot: 'head', recommendationExact: true },
+  ] }
+  assert.equal(api.strictRecommendedSlotOf(mixed, 'guess'), null)
+  assert.equal(api.recommendedSlotOf(mixed, 'guess'), 'head')
+  assert.equal(api.strictRecommendedSlotOf(mixed, 'exact'), 'head')
+  assert.deepEqual(Array.from(api.placementMismatches(mixed, { guess: 'back', exact: 'back' }), entry => entry.id), ['exact'])
+  assert.equal(api.placementMismatches(mixed, { guess: 'back' }).length, 0)
+})
+
+test('slot focus copy is exposed for every slot and the misplacement UI is wired into both views', () => {
+  const { api } = loadClient()
+  const cat = api.getState().catalog
+  for (const slot of cat.slots) assert.ok(api.slotFocusOf(cat, slot.id).length > 0)
+  assert.equal(api.slotFocusOf(cat, 'no-such-slot'), '')
+  const source = fs.readFileSync(path.join(root, 'client.js'), 'utf8')
+  assert.ok(source.includes('lr-misplaced'))
+  assert.ok(source.includes('lr-chip-wrong'))
+  assert.ok(source.includes('.lr-node.is-misplaced .lr-node-btn{'))
+  assert.ok(source.includes('放回推荐位'))
+  assert.ok(source.includes('.lr-plan-candidate.is-fit-here{'))
+  assert.ok(source.includes("'★ 推荐此位'"))
+  assert.ok(source.includes("'data-plan-fit': fit ? '1' : undefined"))
+})
+
+test('the heart star is pinned inside the top-right corner of every chip renderer and only heart items get it', () => {
+  const source = fs.readFileSync(path.join(root, 'client.js'), 'utf8')
+  assert.ok(source.includes('.lr-chip.is-heart{position:relative;padding-right:18px}'), 'the badge lives inside the chip box, so scrolling trays cannot clip it')
+  assert.ok(source.includes(".lr-chip.is-heart .lr-chip-heart{position:absolute;top:1px;right:4px;"), 'the star sits at the top-right corner')
+  assert.ok(source.includes('pointer-events:none'), 'the star must not intercept chip clicks')
+  assert.equal((source.match(/\(item\.heart \? ' is-heart' : ''\)/g) || []).length, 4, 'orbit drawer, grid bays, tray and the full-view chips all carry the class')
+  assert.equal((source.match(/item\.heart && h\('span', \{ className: 'lr-chip-heart'/g) || []).length, 4, 'all four chip renderers draw exactly one guarded star')
+  assert.equal((source.match(/★ 心脏插件：记忆与上下文的核心/g) || []).length, 4, 'hover copy explains the star in each renderer')
 })
