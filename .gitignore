@@ -1,0 +1,7 @@
+# 本地回退副本、依赖与开发期截图不随公开仓库发布
+.rollback/
+node_modules/
+screenshots/
+# 社区投稿立绘不在 MIT 范围内，公开仓库不附带（缺失时自动回退为 DSH 徽标占位）
+assets/whale-girl.webp
+*.log

@@ -1,0 +1,48 @@
+{
+  "name": "dsh-loadout-rack",
+  "version": "0.4.0",
+  "private": true,
+  "description": "DSH 装备栏：把本机插件拖进八个机能部位，先用“兼容性检测”验槽位冲突；不影响功能的小插件归到腰间饰品栏。",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "locale",
+    "assets",
+    "cordis.patch.yml",
+    "package.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && node --check lib/catalog.js && node --check lib/evaluate.js",
+    "test": "node --test test/catalog.test.mjs test/client-state.test.mjs test/host.test.mjs test/runtime-client.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": ">=0.3.0-rc.4",
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

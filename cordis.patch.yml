@@ -1,0 +1,6 @@
+# dsh-loadout-rack：DSH 装备栏。
+# 右侧栏与全屏装配台由 client.js 注册；本机只读目录接口在 index.js。
+- insert:
+    - id: dsh-loadout-rack
+      name: dsh-loadout-rack
+      config: {}
