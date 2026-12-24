@@ -320,7 +320,8 @@ export function apply(ctx) {
           const { bytes, contentType } = await readPortraitBytes(portraitUrl, emblemUrl)
           res.statusCode = 200
           res.setHeader('content-type', contentType)
-          res.setHeader('cache-control', 'public, max-age=86400')
+          // 立绘位是给用户自己放图的：不缓存，加入/替换/删除 whale-girl.webp 后刷新即生效。
+          res.setHeader('cache-control', 'no-store')
           res.end(bytes)
         } catch {
           res.statusCode = 404

@@ -1,6 +1,6 @@
 """把社区立绘的纯色底抠成透明 WebP（只供本机「立绘环绕」视图使用）。
 
-来源：TreapGoGo/deepseek-whale-girl · submissions/issue-02-05.webp
+来源：TreapGoGo/deepseek-whale-girl · site/assets/gallery/submissions/issue-02-05.webp
 作者：hyq13886640（ComfyUI 鲸鱼娘工作流测试图）
 该图不属于仓库的 MIT 代码或 CC BY-SA 提示词授权；这里只做本地展示用的裁切加工。
 

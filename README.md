@@ -48,8 +48,13 @@
 
 ## 素材与授权
 
-- 代码、规则表与文案以 MIT 发布。`assets/whale-girl.webp` 是社区投稿图（TreapGoGo/deepseek-whale-girl · submissions/issue-02-05.webp，作者 hyq13886640），不在 MIT 范围内，因此公开仓库不附带它。要恢复立绘环绕里的社区立绘，请先自行核实作者许可，再把图放到 `assets/whale-girl.webp`；`tools/prepare-portrait.py` 是把纯色底稿处理成透明 WebP 的工具，会保留在仓库里。
-- `assets/dsh-emblem.png` 是缺立绘时的占位徽标，也用于九宫格中央与侧栏图标。
+- 代码、规则表与文案以 MIT 发布。立绘位是**故意留空**的：`assets/whale-girl.webp` 不随仓库发布（社区投稿图，作者 hyq13886640，不在 MIT 范围内）。仓库只带占位徽标 `assets/dsh-emblem.png`，缺立绘文件时界面自动显示徽标，连线与交互照常，不报错。
+- **想显示立绘：自己上网找到这张图，按下面的位置塞进去即可**
+  1. 出处：`TreapGoGo/deepseek-whale-girl` 仓库的 `site/assets/gallery/submissions/issue-02-05.webp`（作者 hyq13886640 的社区投稿）；到上游仓库或网上找到这张图并下载。
+  2. 放到本插件目录的 `assets/whale-girl.webp`，文件名和位置必须一致（上游文件本身就是 WebP；下载后名字不同就改名成 `whale-girl.webp`）。
+  3. 刷新 DSH 页面（或重开右侧栏）即显示。上游原图是纯色底；想要透明背景效果，先运行 `python tools/prepare-portrait.py <下载的原图.webp> assets/whale-girl.webp`（需要 Pillow 与 numpy）把底抠掉，再让文件留在该位置。仓库作者本机放的就是处理后的版本。
+- 不想放就用默认徽标，什么都不用做；之后想换回徽标，删掉 `assets/whale-girl.webp` 再刷新即可（删的是你自己下载的那张图，不要删 `assets/dsh-emblem.png`）。立绘接口对该文件不缓存（`cache-control: no-store`），加入/删除/替换后刷新就生效，不用重装插件或重启 DSH。
+- `assets/dsh-emblem.png` 同时用于九宫格中央与侧栏图标。
 - 界面不读取也不展示密钥；插件的版本与说明来自本机 manifest，可能为空。
 
 ## 验证与恢复
